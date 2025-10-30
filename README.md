@@ -1,5 +1,5 @@
 
-# Agentic Support – Meraki API Mock Documentation (T3 Ops)
+# Mock Meraki API Mock Documentation (T3 Ops)
 
 **Goal**  
 This spec lists the **exact endpoints**, **auth**, **params**, and **mock responses** (success + error + edge cases) that our agent will use for iPad support across properties.
@@ -30,7 +30,7 @@ Use SM devices with selective fields for health and connectivity.
 - **Path Params:** networkId
 -  **Headers:** Authorization
 - **Query:** repeatable `fields` (recommended)
---`lastConnected`, `batteryEstCharge`, `ip`, `publicIp`, `ssid`, `simCarrierNetwork`, `cellularDataUsed`, `availableDeviceCapacity`, `deviceCapacity` 
+--`lastConnected`, `tags`,  `batteryEstCharge`, `ip`, `publicIp`, `ssid`, `simCarrierNetwork`, `cellularDataUsed`, `availableDeviceCapacity`, `deviceCapacity` 
 - **200 (multi-device, mixed states)**
 ~~~
 [
@@ -38,7 +38,9 @@ Use SM devices with selective fields for health and connectivity.
     "id":"sm_dev_101",
     "name":"iPad-Lobby-A",
     "uuid":"1111-2222-3333-4444",
+	"tags": [ "Lobby" ],
     "lastConnected":"2025-10-29T14:21:03Z",
+	"osName": "iOS 9.3.5",
     "batteryEstCharge":87,
     "ip":"10.10.20.14",
     "publicIp":"34.87.12.9",
@@ -53,8 +55,10 @@ Use SM devices with selective fields for health and connectivity.
     "name":"iPad-Gym-Kiosk",
     "uuid":"aaaa-bbbb-cccc-dddd",
     "lastConnected":"2025-10-28T02:02:10Z",
+	"tags": [ "Gym" ],
     "batteryEstCharge":12,
     "ip":null,
+	"osName": "iOS 9.3.5",
     "publicIp":null,
     "ssid":null,
     "simCarrierNetwork":"Verizon",
